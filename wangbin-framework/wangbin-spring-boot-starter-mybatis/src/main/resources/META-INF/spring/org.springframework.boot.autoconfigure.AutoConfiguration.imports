@@ -1,0 +1,3 @@
+cn.wangbin.boot.framework.datasource.config.WangbinDataSourceAutoConfiguration
+cn.wangbin.boot.framework.mybatis.config.WangbinMybatisAutoConfiguration
+cn.wangbin.boot.framework.translate.config.WangbinTranslateAutoConfiguration

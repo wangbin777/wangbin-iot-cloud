@@ -1,0 +1,7 @@
+cn.wangbin.boot.framework.apilog.config.WangbinApiLogAutoConfiguration
+cn.wangbin.boot.framework.jackson.config.WangbinJacksonAutoConfiguration
+cn.wangbin.boot.framework.swagger.config.WangbinSwaggerAutoConfiguration
+cn.wangbin.boot.framework.web.config.WangbinWebAutoConfiguration
+cn.wangbin.boot.framework.xss.config.WangbinXssAutoConfiguration
+cn.wangbin.boot.framework.banner.config.WangbinBannerAutoConfiguration
+cn.wangbin.boot.framework.encrypt.config.WangbinApiEncryptAutoConfiguration

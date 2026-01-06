@@ -1,0 +1,3 @@
+cn.wangbin.boot.framework.mq.redis.config.WangbinRedisMQProducerAutoConfiguration
+cn.wangbin.boot.framework.mq.redis.config.WangbinRedisMQConsumerAutoConfiguration
+cn.wangbin.boot.framework.mq.rabbitmq.config.WangbinRabbitMQAutoConfiguration

@@ -1,0 +1,3 @@
+cn.wangbin.boot.framework.security.config.WangbinSecurityAutoConfiguration
+cn.wangbin.boot.framework.security.config.WangbinWebSecurityConfigurerAdapter
+cn.wangbin.boot.framework.operatelog.config.WangbinOperateLogConfiguration

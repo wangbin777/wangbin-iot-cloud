@@ -1,0 +1,2 @@
+cn.wangbin.boot.framework.tracer.config.WangbinTracerAutoConfiguration
+cn.wangbin.boot.framework.tracer.config.WangbinMetricsAutoConfiguration

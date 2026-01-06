@@ -1,0 +1,4 @@
+cn.wangbin.boot.framework.idempotent.config.WangbinIdempotentConfiguration
+cn.wangbin.boot.framework.lock4j.config.WangbinLock4jConfiguration
+cn.wangbin.boot.framework.ratelimiter.config.WangbinRateLimiterConfiguration
+cn.wangbin.boot.framework.signature.config.WangbinApiSignatureAutoConfiguration

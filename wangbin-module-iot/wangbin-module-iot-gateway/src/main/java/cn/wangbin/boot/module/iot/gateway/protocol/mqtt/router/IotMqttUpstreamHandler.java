@@ -252,6 +252,40 @@ public class IotMqttUpstreamHandler {
         // 发送消息到消息总线
         message.setServerId(serverId);
         deviceMessageService.sendDeviceMessage(message, productKey, deviceName, serverId);
+
+        // 更新子设备在线状态
+        updateSubDeviceOnlineStatus(message, productKey, deviceName);
+    }
+
+    /**
+     * 更新子设备在线状态
+     *
+     * @param message    设备消息
+     * @param productKey 产品 Key
+     * @param deviceName 设备名称
+     */
+    private void updateSubDeviceOnlineStatus(IotDeviceMessage message, String productKey, String deviceName) {
+        try {
+            // 1. 获取设备信息
+            IotDeviceRespDTO device = deviceApi.getDevice(new IotDeviceGetReqDTO()
+                    .setProductKey(productKey)
+                    .setDeviceName(deviceName)).getCheckedData();
+
+            if (device == null) {
+                return;
+            }
+
+            // 2. 检查是否为子设备
+            if (device.getGatewayId() != null && device.getGatewayId() > 0) {
+                // 3. 更新子设备在线状态
+                connectionManager.updateSubDeviceOnline(device.getId(), device.getGatewayId());
+                log.debug("[updateSubDeviceOnlineStatus][子设备上线，设备 ID: {}，网关 ID: {}]",
+                        device.getId(), device.getGatewayId());
+            }
+        } catch (Exception e) {
+            log.warn("[updateSubDeviceOnlineStatus][更新子设备在线状态失败，productKey: {}，deviceName: {}]",
+                    productKey, deviceName);
+        }
     }
 
     /**

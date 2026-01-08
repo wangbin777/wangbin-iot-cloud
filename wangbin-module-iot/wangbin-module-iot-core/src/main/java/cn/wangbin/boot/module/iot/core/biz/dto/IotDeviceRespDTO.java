@@ -38,4 +38,9 @@ public class IotDeviceRespDTO {
      */
     private String codecType;
 
+    /**
+     * 网关id
+     */
+    private Long gatewayId;
+
 }

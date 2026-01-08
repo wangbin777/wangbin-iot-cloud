@@ -7,7 +7,9 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -35,9 +37,24 @@ public class IotMqttConnectionManager {
     private final Map<MqttEndpoint, ConnectionInfo> connectionMap = new ConcurrentHashMap<>();
 
     /**
-     * 设备 ID -> MqttEndpoint 的映射
+     * 设备 ID -> MqttEndpoint 的映射（仅网关设备）
      */
     private final Map<Long, MqttEndpoint> deviceEndpointMap = new ConcurrentHashMap<>();
+
+    /**
+     * 子设备在线状态映射（业务在线状态，非物理连接）
+     */
+    private final Map<Long, LocalDateTime> subDeviceOnlineTimeMap = new ConcurrentHashMap<>();
+
+    /**
+     * 网关设备 ID -> 关联的子设备 ID 列表
+     */
+    private final Map<Long, Set<Long>> gatewaySubDeviceMap = new ConcurrentHashMap<>();
+
+    /**
+     * 子设备在线状态过期时间（秒）
+     */
+    private static final long SUB_DEVICE_ONLINE_EXPIRE_SECONDS = 300;
 
     /**
      * 安全获取 endpoint 地址
@@ -146,6 +163,104 @@ public class IotMqttConnectionManager {
      */
     public boolean isDeviceOffline(Long deviceId) {
         return !isDeviceOnline(deviceId);
+    }
+
+    /**
+     * 更新子设备在线状态
+     *
+     * @param subDeviceId 子设备ID
+     * @param gatewayId   关联的网关设备ID
+     */
+    public void updateSubDeviceOnline(Long subDeviceId, Long gatewayId) {
+        subDeviceOnlineTimeMap.put(subDeviceId, LocalDateTime.now());
+
+        // 记录网关与子设备的关联关系
+        gatewaySubDeviceMap.computeIfAbsent(gatewayId, k -> ConcurrentHashMap.newKeySet())
+                .add(subDeviceId);
+
+        log.debug("[updateSubDeviceOnline][子设备 {} 上线，关联网关 {}]", subDeviceId, gatewayId);
+    }
+
+    /**
+     * 更新子设备离线状态
+     *
+     * @param subDeviceId 子设备ID
+     */
+    public void updateSubDeviceOffline(Long subDeviceId) {
+        subDeviceOnlineTimeMap.remove(subDeviceId);
+        log.debug("[updateSubDeviceOffline][子设备 {} 离线]", subDeviceId);
+    }
+
+    /**
+     * 检查子设备是否在线（业务在线状态）
+     *
+     * @param subDeviceId 子设备ID
+     * @return 是否在线
+     */
+    public boolean isSubDeviceOnline(Long subDeviceId) {
+        LocalDateTime onlineTime = subDeviceOnlineTimeMap.get(subDeviceId);
+        if (onlineTime == null) {
+            return false;
+        }
+
+        // 检查是否超时
+        if (LocalDateTime.now().isAfter(onlineTime.plusSeconds(SUB_DEVICE_ONLINE_EXPIRE_SECONDS))) {
+            // 超时，移除记录
+            subDeviceOnlineTimeMap.remove(subDeviceId);
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * 通过子设备ID获取关联的网关连接
+     *
+     * @param subDeviceId 子设备ID
+     * @return 网关设备的连接端点，如果网关离线则返回null
+     */
+    public MqttEndpoint getGatewayEndpointBySubDeviceId(Long subDeviceId) {
+        // 查找子设备关联的网关
+        for (Map.Entry<Long, Set<Long>> entry : gatewaySubDeviceMap.entrySet()) {
+            if (entry.getValue().contains(subDeviceId)) {
+                Long gatewayId = entry.getKey();
+                MqttEndpoint gatewayEndpoint = deviceEndpointMap.get(gatewayId);
+                if (gatewayEndpoint != null) {
+                    return gatewayEndpoint;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 通过子设备ID获取关联的网关ID
+     *
+     * @param subDeviceId 子设备ID
+     * @return 网关ID，如果未找到则返回null
+     */
+    public Long getGatewayIdBySubDeviceId(Long subDeviceId) {
+        for (Map.Entry<Long, Set<Long>> entry : gatewaySubDeviceMap.entrySet()) {
+            if (entry.getValue().contains(subDeviceId)) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 清理网关关联的所有子设备状态
+     *
+     * @param gatewayId 网关设备ID
+     */
+    public void cleanupGatewaySubDevices(Long gatewayId) {
+        Set<Long> subDeviceIds = gatewaySubDeviceMap.remove(gatewayId);
+        if (subDeviceIds != null) {
+            for (Long subDeviceId : subDeviceIds) {
+                subDeviceOnlineTimeMap.remove(subDeviceId);
+            }
+            log.info("[cleanupGatewaySubDevices][清理网关 {} 关联的 {} 个子设备状态]", gatewayId, subDeviceIds.size());
+        }
     }
 
     /**

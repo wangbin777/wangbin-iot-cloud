@@ -144,19 +144,8 @@ public class IotMqttDownstreamHandler {
         // 由于 gateway 模块无法直接调用 biz 模块，这里需要通过消息中的 productKey 和 deviceName
         // 或者通过消息总线传递设备信息
         // 简化处理：假设消息中包含足够的编解码信息
-        String subDeviceProductKey = null;
-        String subDeviceName = null;
-
-        // 尝试从消息的 data 字段获取（如果有的话）
-        if (message.getData() != null && message.getData() instanceof java.util.Map) {
-            java.util.Map<?, ?> dataMap = (java.util.Map<?, ?>) message.getData();
-            Object productKey = dataMap.get("productKey");
-            Object deviceName = dataMap.get("deviceName");
-            if (productKey != null && deviceName != null) {
-                subDeviceProductKey = productKey.toString();
-                subDeviceName = deviceName.toString();
-            }
-        }
+        String subDeviceProductKey = message.getSubDeviceProductKey();
+        String subDeviceName = message.getSubDeviceName();
 
         if (StrUtil.hasBlank(subDeviceProductKey, subDeviceName)) {
             log.warn("[handleSubDeviceMessage][无法获取子设备信息，设备 ID：{}]，请确保消息中包含 productKey 和 deviceName", subDeviceId);
@@ -171,8 +160,10 @@ public class IotMqttDownstreamHandler {
         }
 
         // 5. 构建主题（使用子设备的产品信息和设备名称）
-        String topic = IotMqttTopicUtils.buildTopicByMethod(
-                message.getMethod(), subDeviceProductKey, subDeviceName, false);
+        /*String topic = IotMqttTopicUtils.buildTopicByMethod(
+                message.getMethod(), subDeviceProductKey, subDeviceName, false);*/
+
+        String topic = buildDownstreamTopic(message, gatewayConnectionInfo);
 
         if (StrUtil.isBlank(topic)) {
             log.warn("[handleSubDeviceMessage][子设备主题构建失败，设备 ID：{}，方法：{}]",
@@ -184,7 +175,7 @@ public class IotMqttDownstreamHandler {
         try {
             gatewayEndpoint.publish(topic, io.vertx.core.buffer.Buffer.buffer(payload),
                     MqttQoS.AT_LEAST_ONCE, false, false);
-            log.info("[handleSubDeviceMessage][子设备消息通过网关发送成功，子设备 ID：{}，网关 ID：{}，主题：{}]",
+            log.debug("[handleSubDeviceMessage][子设备消息通过网关发送成功，子设备 ID：{}，网关 ID：{}，主题：{}]",
                     subDeviceId, gatewayConnectionInfo.getDeviceId(), topic);
             return true;
         } catch (Exception e) {

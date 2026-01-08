@@ -20,6 +20,7 @@ import cn.wangbin.boot.module.iot.core.util.IotDeviceMessageUtils;
 import cn.wangbin.boot.module.iot.dal.dataobject.device.IotDeviceDO;
 import cn.wangbin.boot.module.iot.dal.dataobject.device.IotDeviceMessageDO;
 import cn.wangbin.boot.module.iot.dal.tdengine.IotDeviceMessageMapper;
+import cn.wangbin.boot.module.iot.enums.product.IotProductDeviceTypeEnum;
 import cn.wangbin.boot.module.iot.service.device.IotDeviceService;
 import cn.wangbin.boot.module.iot.service.device.property.IotDevicePropertyService;
 import cn.wangbin.boot.module.iot.service.ota.IotOtaTaskRecordService;
@@ -144,6 +145,10 @@ public class IotDeviceMessageServiceImpl implements IotDeviceMessageService {
     private void appendDeviceMessage(IotDeviceMessage message, IotDeviceDO device) {
         message.setId(IotDeviceMessageUtils.generateMessageId()).setReportTime(LocalDateTime.now())
                 .setDeviceId(device.getId()).setTenantId(device.getTenantId());
+        if(IotProductDeviceTypeEnum.GATEWAY_SUB.getType().equals(device.getDeviceType())){
+            //如果是网关子设备
+            message.setSubDeviceName(device.getDeviceName()).setSubDeviceProductKey(device.getProductKey());
+        }
         // 特殊：如果设备没有指定 requestId，则使用 messageId
         if (StrUtil.isEmpty(message.getRequestId())) {
             message.setRequestId(message.getId());

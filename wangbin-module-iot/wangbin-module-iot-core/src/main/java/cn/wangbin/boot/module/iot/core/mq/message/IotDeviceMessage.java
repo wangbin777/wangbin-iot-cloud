@@ -50,6 +50,17 @@ public class IotDeviceMessage {
      * 设备编号
      */
     private Long deviceId;
+
+    /**
+     * 子设备ProductKey（只有当前是子设备的时候才会有）
+     */
+    private String subDeviceProductKey;
+
+    /**
+     * 子设备设备名称（只有当前是子设备的时候才会有）
+     */
+    private String subDeviceName;
+
     /**
      * 租户编号
      */

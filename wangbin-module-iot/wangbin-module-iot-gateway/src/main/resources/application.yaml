@@ -123,9 +123,9 @@ logging:
     # MQTT 客户端日志
     # io.vertx.mqtt: DEBUG
     # 开发环境详细日志
-    cn.wangbin.boot.module.iot.gateway.protocol.emqx: DEBUG
-    cn.wangbin.boot.module.iot.gateway.protocol.http: DEBUG
-    cn.wangbin.boot.module.iot.gateway.protocol.mqtt: DEBUG
+    cn.wangbin.boot.module.iot.gateway.protocol.emqx: INFO
+    cn.wangbin.boot.module.iot.gateway.protocol.http: INFO
+    cn.wangbin.boot.module.iot.gateway.protocol.mqtt: INFO
     # 根日志级别
     root: INFO
 

@@ -169,25 +169,19 @@ logging:
     name: ${user.home}/logs/${spring.application.name}.log # 日志文件名，全路径
   level:
     # 配置自己写的 MyBatis Mapper 打印日志
-    cn.wangbin.boot.module.bpm.dal.mysql: debug
     cn.wangbin.boot.module.infra.dal.mysql: debug
     cn.wangbin.boot.module.infra.dal.mysql.logger.ApiErrorLogMapper: INFO # 配置 ApiErrorLogMapper 的日志级别为 info，避免和 GlobalExceptionHandler 重复打印
     cn.wangbin.boot.module.infra.dal.mysql.job.JobLogMapper: INFO # 配置 JobLogMapper 的日志级别为 info
     cn.wangbin.boot.module.infra.dal.mysql.file.FileConfigMapper: INFO # 配置 FileConfigMapper 的日志级别为 info
-    cn.wangbin.boot.module.pay.dal.mysql: debug
-    cn.wangbin.boot.module.pay.dal.mysql.notify.PayNotifyTaskMapper: INFO # 配置 PayNotifyTaskMapper 的日志级别为 info
     cn.wangbin.boot.module.system.dal.mysql: debug
     cn.wangbin.boot.module.system.dal.mysql.sms.SmsChannelMapper: INFO # 配置 SmsChannelMapper 的日志级别为 info
     cn.wangbin.boot.module.tool.dal.mysql: debug
-    cn.wangbin.boot.module.member.dal.mysql: debug
     cn.wangbin.boot.module.trade.dal.mysql: debug
     cn.wangbin.boot.module.promotion.dal.mysql: debug
     cn.wangbin.boot.module.statistics.dal.mysql: debug
-    cn.wangbin.boot.module.crm.dal.mysql: debug
-    cn.wangbin.boot.module.erp.dal.mysql: debug
-    cn.wangbin.boot.module.iot.dal.mysql: debug
-    cn.wangbin.boot.module.iot.dal.tdengine: DEBUG
-    cn.wangbin.boot.module.iot.service.rule: debug
+    cn.wangbin.boot.module.iot.dal.mysql: INFO
+    cn.wangbin.boot.module.iot.dal.tdengine: INFO
+    cn.wangbin.boot.module.iot.service.rule: INFO
     cn.wangbin.boot.module.ai.dal.mysql: debug
     org.springframework.context.support.PostProcessorRegistrationDelegate: ERROR # TODO 芋艿：先禁用，Spring Boot 3.X 存在部分错误的 WARN 提示
 

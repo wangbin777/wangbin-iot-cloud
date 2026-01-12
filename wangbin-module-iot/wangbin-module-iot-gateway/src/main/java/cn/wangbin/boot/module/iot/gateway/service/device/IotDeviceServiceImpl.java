@@ -70,12 +70,23 @@ public class IotDeviceServiceImpl implements IotDeviceService {
 
     @Override
     public IotDeviceRespDTO getDeviceFromCache(String productKey, String deviceName) {
-        return deviceCaches2.getUnchecked(new KeyValue<>(productKey, deviceName));
+        try {
+            return deviceCaches2.getUnchecked(new KeyValue<>(productKey, deviceName));
+        } catch (Exception e) {
+            log.warn("[getDeviceFromCache][根据 productKey 和 deviceName 获取设备失败，productKey: {}, deviceName: {}, 错误: {}]", 
+                    productKey, deviceName, e.getMessage());
+            return null;
+        }
     }
 
     @Override
     public IotDeviceRespDTO getDeviceFromCache(Long id) {
-        return deviceCaches.getUnchecked(id);
+        try {
+            return deviceCaches.getUnchecked(id);
+        } catch (Exception e) {
+            log.warn("[getDeviceFromCache][根据 ID 获取设备失败，ID: {}, 错误: {}]", id, e.getMessage());
+            return null;
+        }
     }
 
 }

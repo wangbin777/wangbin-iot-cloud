@@ -162,6 +162,12 @@ public class IotMqttUpstreamHandler {
 
         String productKey = topicParts[2];
         String deviceName = topicParts[3];
+        
+        // 3. 验证 productKey 和 deviceName 非空
+        if (StrUtil.isBlank(productKey) || StrUtil.isBlank(deviceName)) {
+            log.warn("[processMessage][productKey 或 deviceName 为空，productKey: {}, deviceName: {}]", productKey, deviceName);
+            return;
+        }
 
         // 3. 解码消息（使用从 topic 解析的 productKey 和 deviceName）
         try {

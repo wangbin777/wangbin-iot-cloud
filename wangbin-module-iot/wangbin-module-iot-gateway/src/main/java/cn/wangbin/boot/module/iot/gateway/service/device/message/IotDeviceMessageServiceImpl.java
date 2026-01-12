@@ -75,21 +75,29 @@ public class IotDeviceMessageServiceImpl implements IotDeviceMessageService {
     }
 
     @Override
-    public IotDeviceMessage decodeDeviceMessage(byte[] bytes,
+    public IotDeviceMessage decodeDeviceMessage(byte[] bytes, 
                                                 String productKey, String deviceName) {
         // 1.1 获取设备信息
         IotDeviceRespDTO device = deviceService.getDeviceFromCache(productKey, deviceName);
         if (device == null) {
-            throw exception(DEVICE_NOT_EXISTS, productKey, deviceName);
+            log.warn("[decodeDeviceMessage][设备不存在，productKey: {}, deviceName: {}]", productKey, deviceName);
+            return null;
         }
         // 1.2 获取编解码器
         IotDeviceMessageCodec codec = codes.get(device.getCodecType());
         if (codec == null) {
-            throw new IllegalArgumentException(StrUtil.format("编解码器({}) 不存在", device.getCodecType()));
+            log.warn("[decodeDeviceMessage][编解码器不存在，codecType: {}]", device.getCodecType());
+            return null;
         }
 
         // 2. 解码消息
-        return codec.decode(bytes);
+        try {
+            return codec.decode(bytes);
+        } catch (Exception e) {
+            log.error("[decodeDeviceMessage][消息解码失败，productKey: {}, deviceName: {}, 错误: {}]", 
+                    productKey, deviceName, e.getMessage());
+            return null;
+        }
     }
 
     @Override
@@ -105,12 +113,13 @@ public class IotDeviceMessageServiceImpl implements IotDeviceMessageService {
     }
 
     @Override
-    public void sendDeviceMessage(IotDeviceMessage message,
+    public void sendDeviceMessage(IotDeviceMessage message, 
                                   String productKey, String deviceName, String serverId) {
         // 1. 获取设备信息
         IotDeviceRespDTO device = deviceService.getDeviceFromCache(productKey, deviceName);
         if (device == null) {
-            throw exception(DEVICE_NOT_EXISTS, productKey, deviceName);
+            log.warn("[sendDeviceMessage][设备不存在，productKey: {}, deviceName: {}]", productKey, deviceName);
+            return;
         }
 
         // 2. 发送消息

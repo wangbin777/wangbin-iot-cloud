@@ -1,6 +1,5 @@
 package cn.wangbin.boot.framework.desensitize.core.annotation;
 
-import cn.wangbin.boot.framework.desensitize.core.DesensitizeTest;
 import cn.wangbin.boot.framework.desensitize.core.handler.AddressHandler;
 import cn.wangbin.boot.framework.desensitize.core.base.annotation.DesensitizeBy;
 import com.fasterxml.jackson.annotation.JacksonAnnotationsInside;
@@ -14,7 +13,6 @@ import java.lang.annotation.Target;
 /**
  * 地址
  *
- * 用于 {@link DesensitizeTest} 测试使用
  *
  * @author gaibu
  */

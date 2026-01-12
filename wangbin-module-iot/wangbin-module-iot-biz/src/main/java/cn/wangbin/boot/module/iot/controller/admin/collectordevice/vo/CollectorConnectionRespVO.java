@@ -1,0 +1,115 @@
+package cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo;
+
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+/**
+ * 采集连接配置表响应 VO
+ *
+ * @author system
+ */
+@Data
+public class CollectorConnectionRespVO {
+
+    /**
+     * 主键ID
+     */
+    private Long id;
+    
+    /**
+     * 连接类型：TCP/UDP/SERIAL（决定哪些字段生效）
+     */
+    private String connectionType;
+    
+    /**
+     * 主机地址：IP或域名（TCP/UDP有效）
+     */
+    private String host;
+    
+    /**
+     * 端口号（TCP/UDP有效）
+     */
+    private Integer port;
+    
+    /**
+     * 串口名：如 COM3、/dev/ttyS1（SERIAL有效）
+     */
+    private String serialPort;
+    
+    /**
+     * 波特率：如 9600/19200/115200（SERIAL有效）
+     */
+    private Integer baudRate;
+    
+    /**
+     * 数据位：常用 7/8（SERIAL有效）
+     */
+    private Integer dataBits;
+    
+    /**
+     * 停止位：1/1.5/2（SERIAL有效）
+     */
+    private Double stopBits;
+    
+    /**
+     * 校验位：none/odd/even/mark/space（SERIAL有效）
+     */
+    private String parity;
+    
+    /**
+     * 流控：none/rtscts/xonxoff（SERIAL有效，可选）
+     */
+    private String flowControl;
+    
+    /**
+     * 连接超时毫秒：建立连接超时（TCP/UDP/部分串口库有效）
+     */
+    private Integer connectTimeoutMs;
+    
+    /**
+     * 读超时毫秒：等待响应超时（通用）
+     */
+    private Integer readTimeoutMs;
+    
+    /**
+     * 写超时毫秒：发送数据超时（通用）
+     */
+    private Integer writeTimeoutMs;
+    
+    /**
+     * 重试次数：请求失败后的重试（通用）
+     */
+    private Integer retries;
+    
+    /**
+     * 扩展连接参数JSON：放少用/库相关字段，如 rts/dtr/echo/本地绑定网卡/TLS等
+     */
+    private String extJson;
+    
+    /**
+     * 备注说明（配置备注）
+     */
+    private String remark;
+    
+    /**
+     * 创建者
+     */
+    private String creator;
+    
+    /**
+     * 创建时间
+     */
+    private LocalDateTime createTime;
+    
+    /**
+     * 更新者
+     */
+    private String updater;
+    
+    /**
+     * 更新时间
+     */
+    private LocalDateTime updateTime;
+    
+}

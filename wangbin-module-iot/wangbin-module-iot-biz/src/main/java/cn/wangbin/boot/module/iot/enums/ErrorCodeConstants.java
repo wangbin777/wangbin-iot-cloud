@@ -40,6 +40,14 @@ public interface ErrorCodeConstants {
     // ========== 设备分组 1-050-005-000 ==========
     ErrorCode DEVICE_GROUP_NOT_EXISTS = new ErrorCode(1_050_005_000, "设备分组不存在");
     ErrorCode DEVICE_GROUP_DELETE_FAIL_DEVICE_EXISTS = new ErrorCode(1_050_005_001, "设备分组下存在设备，不允许删除");
+    ErrorCode DEVICE_GROUP_CODE_EXISTS = new ErrorCode(1_050_005_002, "设备分组编码已存在，编码必须唯一");
+
+    // ========== 采集连接配置 1-050-006-000 ==========
+    ErrorCode CONNECTION_NOT_EXISTS = new ErrorCode(1_050_006_000, "连接配置不存在");
+
+    // ========== 采集设备运行态 1-050-007-000 ==========
+    ErrorCode RUNTIME_NOT_EXISTS = new ErrorCode(1_050_007_000, "设备运行态不存在");
+    ErrorCode RUNTIME_DEVICE_ID_EXISTS = new ErrorCode(1_050_007_001, "该设备已存在运行态记录");
 
     // ========== OTA 固件相关 1-050-008-000 ==========
 

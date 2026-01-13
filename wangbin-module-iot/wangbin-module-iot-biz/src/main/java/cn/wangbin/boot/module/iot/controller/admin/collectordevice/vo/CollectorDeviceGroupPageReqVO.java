@@ -14,6 +14,11 @@ import lombok.EqualsAndHashCode;
 public class CollectorDeviceGroupPageReqVO extends PageParam {
 
     /**
+     * 主键ID
+     */
+    private Long id;
+
+    /**
      * 分组编码
      */
     private String groupCode;

@@ -1,11 +1,12 @@
 package cn.wangbin.boot.module.iot.dal.mysql.collectordevice;
 
+import cn.wangbin.boot.framework.common.pojo.PageResult;
 import cn.wangbin.boot.framework.mybatis.core.mapper.BaseMapperX;
+import cn.wangbin.boot.framework.mybatis.core.query.LambdaQueryWrapperX;
+import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorDevicePageReqVO;
 import cn.wangbin.boot.module.iot.dal.dataobject.collectordevice.CollectorDeviceDO;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
@@ -15,6 +16,20 @@ import java.util.List;
  */
 @Mapper
 public interface CollectorDeviceMapper extends BaseMapperX<CollectorDeviceDO> {
+
+    /**
+     * 分页查询
+     * @param pageReqVO
+     * @return
+     */
+    default PageResult<CollectorDeviceDO> selectPage(CollectorDevicePageReqVO pageReqVO){
+        return selectPage(pageReqVO, new LambdaQueryWrapperX<CollectorDeviceDO>()
+                .likeIfPresent(CollectorDeviceDO::getDeviceName, pageReqVO.getDeviceName())
+                .eq(CollectorDeviceDO::getDeviceCode, pageReqVO.getDeviceCode())
+                //.betweenIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
+                .eq(CollectorDeviceDO::getStatus, pageReqVO.getStatus())
+                .orderByDesc(CollectorDeviceDO::getId));
+    }
 
     /**
      * 根据设备编码查询
@@ -42,13 +57,6 @@ public interface CollectorDeviceMapper extends BaseMapperX<CollectorDeviceDO> {
      */
     default List<CollectorDeviceDO> selectByConnectionId(Long connectionId) {
         return selectList(CollectorDeviceDO::getConnectionId, connectionId);
-    }
-
-    /**
-     * 根据ID集合查询
-     */
-    default List<CollectorDeviceDO> selectByIds(Collection<Long> ids) {
-        return selectList(new QueryWrapper<CollectorDeviceDO>().in(ids != null && !ids.isEmpty(), "id", ids));
     }
 
 }

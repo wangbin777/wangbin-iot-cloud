@@ -77,6 +77,11 @@ public class CollectorDeviceServiceImpl implements CollectorDeviceService {
     }
 
     @Override
+    public List<CollectorDeviceDO> getDeviceList(String serviceId) {
+        return deviceMapper.selectList();
+    }
+
+    @Override
     public PageResult<CollectorDeviceDO> getDevicePage(CollectorDevicePageReqVO pageReqVO) {
         return deviceMapper.selectPage(pageReqVO);
     }

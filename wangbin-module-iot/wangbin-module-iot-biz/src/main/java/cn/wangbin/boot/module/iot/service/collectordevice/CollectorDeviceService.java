@@ -55,6 +55,14 @@ public interface CollectorDeviceService {
     List<CollectorDeviceDO> getDeviceList(Collection<Long> ids);
 
     /**
+     * 获得采集设备列表
+     *
+     * @param serviceId 服务id
+     * @return 采集设备列表
+     */
+    List<CollectorDeviceDO> getDeviceList(String serviceId);
+
+    /**
      * 获得采集设备分页
      *
      * @param pageReqVO 分页查询

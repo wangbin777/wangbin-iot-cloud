@@ -1,6 +1,5 @@
 package cn.wangbin.boot.module.iot.controller.admin.collectordevice;
 
-import cn.wangbin.boot.framework.apilog.core.annotation.ApiAccessLog;
 import cn.wangbin.boot.framework.common.pojo.CommonResult;
 import cn.wangbin.boot.framework.common.pojo.PageResult;
 import cn.wangbin.boot.framework.common.util.object.BeanUtils;

@@ -28,7 +28,6 @@ public interface CollectorDeviceMapper extends BaseMapperX<CollectorDeviceDO> {
                 .eqIfPresent(CollectorDeviceDO::getDeviceCode, pageReqVO.getDeviceCode())
                 .eqIfPresent(CollectorDeviceDO::getGroupId, pageReqVO.getGroupId())
                 .eqIfPresent(CollectorDeviceDO::getProtocolType, pageReqVO.getProtocolType())
-                .eqIfPresent(CollectorDeviceDO::getStatus, pageReqVO.getStatus())
                 .eqIfPresent(CollectorDeviceDO::getEnabled, pageReqVO.getEnabled())
                 //.betweenIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
                 .eqIfPresent(CollectorDeviceDO::getStatus, pageReqVO.getStatus())

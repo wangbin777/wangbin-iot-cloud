@@ -49,6 +49,10 @@ public interface ErrorCodeConstants {
     ErrorCode RUNTIME_NOT_EXISTS = new ErrorCode(1_050_007_000, "设备运行态不存在");
     ErrorCode RUNTIME_DEVICE_ID_EXISTS = new ErrorCode(1_050_007_001, "该设备已存在运行态记录");
 
+    // ========== 采集点位配置 1-050-009-000 ==========
+    ErrorCode POINT_NOT_EXISTS = new ErrorCode(1_050_009_000, "采集点位配置不存在");
+    ErrorCode POINT_ID_EXISTS = new ErrorCode(1_050_009_001, "点位ID在设备内已存在");
+
     // ========== OTA 固件相关 1-050-008-000 ==========
 
     ErrorCode OTA_FIRMWARE_NOT_EXISTS = new ErrorCode(1_050_008_000, "固件信息不存在");

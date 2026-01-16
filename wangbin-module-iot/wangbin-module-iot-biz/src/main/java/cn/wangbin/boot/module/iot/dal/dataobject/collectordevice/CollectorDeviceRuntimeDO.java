@@ -1,6 +1,6 @@
 package cn.wangbin.boot.module.iot.dal.dataobject.collectordevice;
 
-import cn.wangbin.boot.framework.mybatis.core.dataobject.BaseDO;
+import cn.wangbin.boot.framework.tenant.core.db.TenantBaseDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CollectorDeviceRuntimeDO extends BaseDO {
+public class CollectorDeviceRuntimeDO extends TenantBaseDO {
 
     /**
      * 主键ID（自增）

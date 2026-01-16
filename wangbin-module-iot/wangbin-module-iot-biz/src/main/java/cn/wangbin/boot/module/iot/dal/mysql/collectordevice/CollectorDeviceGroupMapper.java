@@ -21,7 +21,8 @@ public interface CollectorDeviceGroupMapper extends BaseMapperX<CollectorDeviceG
         return selectPage(pageReqVO, new LambdaQueryWrapperX<CollectorDeviceGroupDO>()
                 .likeIfPresent(CollectorDeviceGroupDO::getGroupName, pageReqVO.getGroupName())
                 //.betweenIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
-                .eq(CollectorDeviceGroupDO::getGroupCode, pageReqVO.getGroupCode())
+                .eqIfPresent(CollectorDeviceGroupDO::getGroupCode, pageReqVO.getGroupCode())
+                .eqIfPresent(CollectorDeviceGroupDO::getParentId, pageReqVO.getParentId())
                 .orderByDesc(CollectorDeviceGroupDO::getId));
     }
 

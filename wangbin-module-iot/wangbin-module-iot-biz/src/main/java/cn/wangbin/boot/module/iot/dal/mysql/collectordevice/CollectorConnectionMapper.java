@@ -25,7 +25,7 @@ public interface CollectorConnectionMapper extends BaseMapperX<CollectorConnecti
         return selectPage(pageReqVO, new LambdaQueryWrapperX<CollectorConnectionDO>()
                 .likeIfPresent(CollectorConnectionDO::getConnectionType, pageReqVO.getConnectionType())
                 //.betweenIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
-                .eq(CollectorConnectionDO::getHost, pageReqVO.getHost())
+                .eqIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
                 .orderByDesc(CollectorConnectionDO::getId));
     }
 

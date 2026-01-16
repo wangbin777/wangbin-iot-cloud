@@ -22,9 +22,9 @@ public interface CollectorDeviceRuntimeMapper extends BaseMapperX<CollectorDevic
     default PageResult<CollectorDeviceRuntimeDO> selectPage(CollectorDeviceRuntimePageReqVO pageReqVO){
         return selectPage(pageReqVO, new LambdaQueryWrapperX<CollectorDeviceRuntimeDO>()
                 //.likeIfPresent(CollectorDeviceRuntimeDO::getDeviceId, pageReqVO.getDeviceId())
-                .eq(CollectorDeviceRuntimeDO::getDeviceId, pageReqVO.getDeviceId())
+                .eqIfPresent(CollectorDeviceRuntimeDO::getDeviceId, pageReqVO.getDeviceId())
                 //.betweenIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
-                .eq(CollectorDeviceRuntimeDO::getOnline, pageReqVO.getOnline())
+                .eqIfPresent(CollectorDeviceRuntimeDO::getOnline, pageReqVO.getOnline())
                 .orderByDesc(CollectorDeviceRuntimeDO::getId));
     }
 

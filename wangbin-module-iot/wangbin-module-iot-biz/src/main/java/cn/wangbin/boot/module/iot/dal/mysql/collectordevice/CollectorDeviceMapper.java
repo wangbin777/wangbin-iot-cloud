@@ -25,9 +25,13 @@ public interface CollectorDeviceMapper extends BaseMapperX<CollectorDeviceDO> {
     default PageResult<CollectorDeviceDO> selectPage(CollectorDevicePageReqVO pageReqVO){
         return selectPage(pageReqVO, new LambdaQueryWrapperX<CollectorDeviceDO>()
                 .likeIfPresent(CollectorDeviceDO::getDeviceName, pageReqVO.getDeviceName())
-                .eq(CollectorDeviceDO::getDeviceCode, pageReqVO.getDeviceCode())
+                .eqIfPresent(CollectorDeviceDO::getDeviceCode, pageReqVO.getDeviceCode())
+                .eqIfPresent(CollectorDeviceDO::getGroupId, pageReqVO.getGroupId())
+                .eqIfPresent(CollectorDeviceDO::getProtocolType, pageReqVO.getProtocolType())
+                .eqIfPresent(CollectorDeviceDO::getStatus, pageReqVO.getStatus())
+                .eqIfPresent(CollectorDeviceDO::getEnabled, pageReqVO.getEnabled())
                 //.betweenIfPresent(CollectorConnectionDO::getHost, pageReqVO.getHost())
-                .eq(CollectorDeviceDO::getStatus, pageReqVO.getStatus())
+                .eqIfPresent(CollectorDeviceDO::getStatus, pageReqVO.getStatus())
                 .orderByDesc(CollectorDeviceDO::getId));
     }
 

@@ -2,8 +2,6 @@ package cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo;
 
 import lombok.Data;
 
-import java.time.LocalDateTime;
-
 /**
  * 采集设备主表响应 VO
  *
@@ -57,6 +55,16 @@ public class CollectorConfigRespVO {
      * 设备状态：OFFLINE/ONLINE/DISABLED/ERROR（运行态展示，可由runtime同步）
      */
     private String status;
-    
+
+    /**
+     * 采集设备的连接配置
+     */
+    private CollectorConnectionRespVO connectionConfig;
+
+    /**
+     * 采集设备运行态信息
+     */
+    /*private CollectorDeviceRuntimeRespVO runtime;*/
+
 
 }

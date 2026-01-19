@@ -17,6 +17,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.annotation.security.PermitAll;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -56,7 +57,7 @@ public class CollectorConfigController {
     @Operation(summary = "获得全部服务采集设备")
     @PermitAll
     @Parameter(name = "serviceId", description = "服务id", required = true, example = "serviceId1")
-    public CommonResult<List<CollectorConfigRespVO>> getDevice(@RequestParam("serviceId") String serviceId) {
+    public CommonResult<List<CollectorConfigRespVO>> getDevices(@RequestParam("serviceId") String serviceId) {
         List<CollectorDeviceDO> deviceList = deviceService.getDeviceList(serviceId);
         if (deviceList == null || deviceList.isEmpty()) {
             return success(Collections.emptyList());
@@ -79,6 +80,22 @@ public class CollectorConfigController {
             return respVO;
         });
         return success(respList);
+    }
+
+
+    @GetMapping("/device/{id}")
+    @Operation(summary = "获得单个采集设备")
+    @PermitAll
+    @Parameter(name = "id", description = "设备主键id", required = true, example = "11111111")
+    public CommonResult<CollectorConfigRespVO> getDevice(@NotNull(message = "参数不能为空") @PathVariable("id") Long id) {
+        CollectorDeviceDO device = deviceService.getDevice(id);
+        if (null == device) {
+            return success(new CollectorConfigRespVO());
+        }
+        CollectorConfigRespVO respVO = BeanUtils.toBean(device, CollectorConfigRespVO.class);
+        CollectorConnectionDO connection = connectionService.getConnection(device.getId());
+        respVO.setConnectionConfig(BeanUtils.toBean(connection, CollectorConnectionRespVO.class));
+        return success(respVO);
     }
 
 

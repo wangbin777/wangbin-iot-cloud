@@ -57,11 +57,6 @@ public class CollectorConfigRespVO {
     private String status;
 
     /**
-     * 采集设备的连接配置
-     */
-    private CollectorConnectionRespVO connectionConfig;
-
-    /**
      * 采集设备运行态信息
      */
     /*private CollectorDeviceRuntimeRespVO runtime;*/

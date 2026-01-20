@@ -59,27 +59,7 @@ public class CollectorConfigController {
     @Parameter(name = "serviceId", description = "服务id", required = true, example = "serviceId1")
     public CommonResult<List<CollectorConfigRespVO>> getDevices(@RequestParam("serviceId") String serviceId) {
         List<CollectorDeviceDO> deviceList = deviceService.getDeviceList(serviceId);
-        if (deviceList == null || deviceList.isEmpty()) {
-            return success(Collections.emptyList());
-        }
-        List<Long> deviceIds = convertList(deviceList, CollectorDeviceDO::getId);
-        Map<Long, CollectorConnectionDO> connectionMap =
-                convertMap(connectionService.getConnectionList(deviceIds), CollectorConnectionDO::getId);
-        /*Map<Long, CollectorDeviceRuntimeDO> runtimeMap =
-                convertMap(runtimeService.getRuntimeListByDeviceIds(deviceIds), CollectorDeviceRuntimeDO::getDeviceId);*/
-        List<CollectorConfigRespVO> respList = convertList(deviceList, device -> {
-            CollectorConfigRespVO respVO = BeanUtils.toBean(device, CollectorConfigRespVO.class);
-            CollectorConnectionDO connection = connectionMap.get(device.getId());
-            if (connection != null) {
-                respVO.setConnectionConfig(BeanUtils.toBean(connection, CollectorConnectionRespVO.class));
-            }
-            /*CollectorDeviceRuntimeDO runtime = runtimeMap.get(device.getId());
-            if (runtime != null) {
-                respVO.setRuntime(BeanUtils.toBean(runtime, CollectorDeviceRuntimeRespVO.class));
-            }*/
-            return respVO;
-        });
-        return success(respList);
+        return success(convertList(deviceList, deviceDO -> BeanUtils.toBean(deviceDO, CollectorConfigRespVO.class)));
     }
 
 
@@ -89,15 +69,19 @@ public class CollectorConfigController {
     @Parameter(name = "id", description = "设备主键id", required = true, example = "11111111")
     public CommonResult<CollectorConfigRespVO> getDevice(@NotNull(message = "参数不能为空") @PathVariable("id") Long id) {
         CollectorDeviceDO device = deviceService.getDevice(id);
-        if (null == device) {
-            return success(new CollectorConfigRespVO());
-        }
-        CollectorConfigRespVO respVO = BeanUtils.toBean(device, CollectorConfigRespVO.class);
-        CollectorConnectionDO connection = connectionService.getConnection(device.getId());
-        respVO.setConnectionConfig(BeanUtils.toBean(connection, CollectorConnectionRespVO.class));
-        return success(respVO);
+        return success(BeanUtils.toBean(device, CollectorConfigRespVO.class));
     }
 
+
+
+    @GetMapping("/connection/{id}")
+    @Operation(summary = "获得全部服务采集设备")
+    @PermitAll
+    @Parameter(name = "deviceId", description = "设备id", required = true, example = "deviceId")
+    public CommonResult<CollectorConnectionRespVO> getConnection(@RequestParam("id") Long id) {
+        CollectorConnectionDO connection = connectionService.getConnection(id);
+        return success(BeanUtils.toBean(connection, CollectorConnectionRespVO.class));
+    }
 
 
 }

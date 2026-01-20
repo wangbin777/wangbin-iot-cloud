@@ -3,6 +3,7 @@ package cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 /**
  * 采集连接配置表响应 VO
@@ -85,12 +86,8 @@ public class CollectorConnectionRespVO {
     /**
      * 扩展连接参数JSON：放少用/库相关字段，如 rts/dtr/echo/本地绑定网卡/TLS等
      */
-    private String extJson;
+    private Map<String, String> extJson;
     
-    /**
-     * 备注说明（配置备注）
-     */
-    private String remark;
-    
+
 
 }

@@ -4,10 +4,8 @@ import cn.wangbin.boot.framework.common.pojo.CommonResult;
 import cn.wangbin.boot.framework.common.util.object.BeanUtils;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorConfigRespVO;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorConnectionRespVO;
-import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorDeviceRuntimeRespVO;
 import cn.wangbin.boot.module.iot.dal.dataobject.collectordevice.CollectorConnectionDO;
 import cn.wangbin.boot.module.iot.dal.dataobject.collectordevice.CollectorDeviceDO;
-import cn.wangbin.boot.module.iot.dal.dataobject.collectordevice.CollectorDeviceRuntimeDO;
 import cn.wangbin.boot.module.iot.service.collectordevice.CollectorConnectionService;
 import cn.wangbin.boot.module.iot.service.collectordevice.CollectorDeviceRuntimeService;
 import cn.wangbin.boot.module.iot.service.collectordevice.CollectorDeviceService;
@@ -21,9 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 import static cn.wangbin.boot.framework.common.pojo.CommonResult.success;
 import static cn.wangbin.boot.framework.common.util.collection.CollectionUtils.convertList;
@@ -77,8 +73,8 @@ public class CollectorConfigController {
     @GetMapping("/connection/{id}")
     @Operation(summary = "获得全部服务采集设备")
     @PermitAll
-    @Parameter(name = "deviceId", description = "设备id", required = true, example = "deviceId")
-    public CommonResult<CollectorConnectionRespVO> getConnection(@RequestParam("id") Long id) {
+    @Parameter(name = "id", description = "连接id", required = true, example = "deviceId")
+    public CommonResult<CollectorConnectionRespVO> getConnection(@NotNull(message = "参数不能为空")@PathVariable Long id) {
         CollectorConnectionDO connection = connectionService.getConnection(id);
         return success(BeanUtils.toBean(connection, CollectorConnectionRespVO.class));
     }

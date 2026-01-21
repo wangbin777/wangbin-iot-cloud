@@ -47,6 +47,12 @@ public class ProtocolFieldConfigRespVO {
                 fields.add(createFieldConfig("host", "string", "主机地址", true, "192.168.1.100", null));
                 fields.add(createFieldConfig("port", "number", "端口号", true, "502", null));
                 break;
+            case "OPC_UA":
+                fields.add(createFieldConfig("securityPolicy", "number", "安全策略(不支持)", true, "None", new String[]{"None"}));
+                fields.add(createFieldConfig("securityMode", "number", "安全模式(不支持)", true, "None", new String[]{"None","Sign","SignAndEncrypt"}));
+                fields.add(createFieldConfig("username", "string", "用户名", false, "user", null));
+                fields.add(createFieldConfig("password", "string", "密码", false, "pass", null));
+                break;
             default:
                 break;
         }

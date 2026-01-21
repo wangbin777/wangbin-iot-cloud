@@ -32,6 +32,11 @@ public class CollectorConnectionRespVO {
      * 端口号（TCP/UDP有效）
      */
     private Integer port;
+
+    /**
+     * opc的地址 协议ip与host无法拼接的情况
+     */
+    private String  url;
     
     /**
      * 串口名：如 COM3、/dev/ttyS1（SERIAL有效）

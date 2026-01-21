@@ -81,6 +81,11 @@ public class CollectorConfigPointRespVO {
      * 最大采集周期(ms)
      */
     private Integer maxCollectionInterval;
+
+    /**
+     * 点位变化阈值
+     */
+    private Integer pointChangeThreshold;
     
     /**
      * 最小值

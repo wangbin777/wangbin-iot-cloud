@@ -31,6 +31,16 @@ public class CollectorConfigConnectionRespVO {
      * 端口号（TCP/UDP有效）
      */
     private Integer port;
+
+    /**
+     * url地址，协议ip与host无法拼接的情况
+     */
+    private String  url;
+
+    /**
+     * modbus 的slaveId  会从extJson 解析，如果有的话
+     */
+    private Integer slaveId;
     
     /**
      * 串口名：如 COM3、/dev/ttyS1（SERIAL有效）

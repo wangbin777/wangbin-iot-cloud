@@ -6,6 +6,7 @@ import cn.wangbin.boot.framework.common.util.object.BeanUtils;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorConnectionPageReqVO;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorConnectionRespVO;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorConnectionSaveReqVO;
+import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.ProtocolFieldConfigRespVO;
 import cn.wangbin.boot.module.iot.dal.dataobject.collectordevice.CollectorConnectionDO;
 import cn.wangbin.boot.module.iot.service.collectordevice.CollectorConnectionService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -91,6 +92,15 @@ public class CollectorConnectionController {
     public CommonResult<PageResult<CollectorConnectionRespVO>> getConnectionPage(CollectorConnectionPageReqVO pageReqVO) {
         PageResult<CollectorConnectionDO> pageResult = connectionService.getConnectionPage(pageReqVO);
         return success(BeanUtils.toBean(pageResult, CollectorConnectionRespVO.class));
+    }
+
+    @GetMapping("/protocol-fields")
+    @Operation(summary = "根据协议类型获取字段配置")
+    @Parameter(name = "protocolType", description = "协议类型", required = true, example = "MODBUS_RTU")
+    @PreAuthorize("@ss.hasPermission('iot:collector-connection:query')")
+    public CommonResult<List<ProtocolFieldConfigRespVO>> getProtocolFields(@RequestParam("protocolType") String protocolType) {
+        List<ProtocolFieldConfigRespVO> fields = ProtocolFieldConfigRespVO.buildProtocolFields(protocolType);
+        return success(fields);
     }
 
 }

@@ -49,41 +49,6 @@ public class CollectorConnectionDO extends TenantBaseDO {
     private String  url;
 
     /**
-     * modbus 的slaveId  会从extJson 解析，如果有的话
-     */
-    private Integer slaveId;
-
-    /**
-     * 串口名：如 COM3、/dev/ttyS1（SERIAL有效）
-     */
-    private String serialPort;
-    
-    /**
-     * 波特率：如 9600/19200/115200（SERIAL有效）
-     */
-    private Integer baudRate;
-    
-    /**
-     * 数据位：常用 7/8（SERIAL有效）
-     */
-    private Integer dataBits;
-    
-    /**
-     * 停止位：1/1.5/2（SERIAL有效）
-     */
-    private Double stopBits;
-    
-    /**
-     * 校验位：none/odd/even/mark/space（SERIAL有效）
-     */
-    private String parity;
-    
-    /**
-     * 流控：none/rtscts/xonxoff（SERIAL有效，可选）
-     */
-    private String flowControl;
-    
-    /**
      * 连接超时毫秒：建立连接超时（TCP/UDP/部分串口库有效）
      */
     private Integer connectTimeoutMs;

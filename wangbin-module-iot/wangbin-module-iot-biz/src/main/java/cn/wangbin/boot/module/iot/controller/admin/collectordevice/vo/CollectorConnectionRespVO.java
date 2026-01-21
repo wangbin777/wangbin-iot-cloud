@@ -91,7 +91,7 @@ public class CollectorConnectionRespVO {
     /**
      * 扩展连接参数JSON：放少用/库相关字段，如 rts/dtr/echo/本地绑定网卡/TLS等
      */
-    private Map<String, String> extJson;
+    private String extJson;
     
 
 

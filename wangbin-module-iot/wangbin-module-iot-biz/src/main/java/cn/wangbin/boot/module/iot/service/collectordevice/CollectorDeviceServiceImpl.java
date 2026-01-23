@@ -3,12 +3,14 @@ package cn.wangbin.boot.module.iot.service.collectordevice;
 import cn.hutool.core.util.StrUtil;
 import cn.wangbin.boot.framework.common.pojo.PageResult;
 import cn.wangbin.boot.framework.common.util.object.BeanUtils;
+import cn.wangbin.boot.framework.mybatis.core.query.LambdaQueryWrapperX;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorDevicePageReqVO;
 import cn.wangbin.boot.module.iot.controller.admin.collectordevice.vo.CollectorDeviceSaveReqVO;
 import cn.wangbin.boot.module.iot.dal.dataobject.collectordevice.CollectorDeviceDO;
 import cn.wangbin.boot.module.iot.dal.mysql.collectordevice.CollectorDeviceMapper;
 import cn.wangbin.boot.module.iot.enums.ErrorCodeConstants;
 import jakarta.annotation.Resource;
+import oracle.sql.BOOLEAN;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -78,7 +80,9 @@ public class CollectorDeviceServiceImpl implements CollectorDeviceService {
 
     @Override
     public List<CollectorDeviceDO> getDeviceList(String serviceId) {
-        return deviceMapper.selectList();
+        return deviceMapper.selectList(new LambdaQueryWrapperX<CollectorDeviceDO>()
+                .eqIfPresent(CollectorDeviceDO::getEnabled, true)
+                );
     }
 
     @Override

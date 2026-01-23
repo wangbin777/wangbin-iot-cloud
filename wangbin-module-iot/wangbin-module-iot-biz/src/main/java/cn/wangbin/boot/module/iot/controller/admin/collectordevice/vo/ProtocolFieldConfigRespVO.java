@@ -38,6 +38,7 @@ public class ProtocolFieldConfigRespVO {
                 fields.add(createFieldConfig("baudRate", "number", "波特率", true, "9600", null));
                 fields.add(createFieldConfig("dataBits", "number", "数据位", true, "8", null));
                 fields.add(createFieldConfig("stopBits", "number", "停止位", true, "1", null));
+                fields.add(createFieldConfig("byteOrder", "string", "字节顺序", true, "ABCD(大端序)", new String[]{"ABCD(大端序)", "DCBA(小端序)", "BADC(中端序)"}));
                 fields.add(createFieldConfig("interFrameDelay", "number", "帧间延时(ms)", true, "5", null));
                 fields.add(createFieldConfig("parity", "string", "校验位", true, "none", new String[]{"none", "odd", "even", "mark", "space"}));
                 fields.add(createFieldConfig("flowControl", "string", "流控", false, "none", new String[]{"none", "rtscts", "xonxoff"}));

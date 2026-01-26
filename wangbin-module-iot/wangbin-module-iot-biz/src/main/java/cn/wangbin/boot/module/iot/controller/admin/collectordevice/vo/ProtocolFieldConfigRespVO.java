@@ -30,6 +30,8 @@ public class ProtocolFieldConfigRespVO {
 
     public static List<ProtocolFieldConfigRespVO> buildProtocolFields(String protocolType) {
         List<ProtocolFieldConfigRespVO> fields = new ArrayList<>();
+        //fields.add(createFieldConfig("sslCertPath", "string", "sslCert", false, "1", null));
+        //fields.add(createFieldConfig("sslKeyPath", "string", "sslKeyPath", false, "1", null));
 
         switch (protocolType.toUpperCase()) {
             case "MODBUS_RTU":
@@ -38,18 +40,22 @@ public class ProtocolFieldConfigRespVO {
                 fields.add(createFieldConfig("baudRate", "number", "波特率", true, "9600", null));
                 fields.add(createFieldConfig("dataBits", "number", "数据位", true, "8", null));
                 fields.add(createFieldConfig("stopBits", "number", "停止位", true, "1", null));
-                fields.add(createFieldConfig("byteOrder", "string", "字节顺序", true, "ABCD(大端序)", new String[]{"ABCD(大端序)", "DCBA(小端序)", "BADC(中端序)"}));
+                fields.add(createFieldConfig("byteOrder", "string", "字节顺序", true, "BIG_ENDIAN", new String[]{"BIG_ENDIAN", "LITTLE_ENDIAN"}));
                 fields.add(createFieldConfig("interFrameDelay", "number", "帧间延时(ms)", true, "5", null));
-                fields.add(createFieldConfig("parity", "string", "校验位", true, "none", new String[]{"none", "odd", "even", "mark", "space"}));
+                fields.add(createFieldConfig("parity", "string", "校验位", true, "none", new String[]{"none", "odd", "even"}));
                 fields.add(createFieldConfig("flowControl", "string", "流控", false, "none", new String[]{"none", "rtscts", "xonxoff"}));
                 break;
             case "MODBUS_TCP":
                 fields.add(createFieldConfig("slaveId", "number", "从站ID", true, "1", null));
+                fields.add(createFieldConfig("byteOrder", "string", "字节顺序", true, "BIG_ENDIAN", new String[]{"BIG_ENDIAN", "LITTLE_ENDIAN"}));
+                fields.add(createFieldConfig("interFrameDelay", "number", "帧间延时(ms)", true, "5", null));
+                fields.add(createFieldConfig("parity", "string", "校验位", true, "none", new String[]{"none", "odd", "even"}));
+                fields.add(createFieldConfig("flowControl", "string", "流控", false, "none", new String[]{"none", "rtscts", "xonxoff"}));
                 break;
             case "OPC_UA":
                 fields.add(createFieldConfig("endpointUrl", "string", "EndpointUrl(可选，优先于host/port)", false, "opc.tcp://127.0.0.1:4840", null));
-                fields.add(createFieldConfig("securityPolicy", "string", "安全策略", true, "None", new String[]{"None","Basic256Sha256","Aes128_Sha256_RsaOaep","Aes256_Sha256_RsaPss"}));
-                fields.add(createFieldConfig("securityMode", "string", "安全模式", true, "None", new String[]{"None","Sign","SignAndEncrypt"}));
+                fields.add(createFieldConfig("securityPolicy", "string", "安全策略", true, "None", new String[]{"None","Basic128Rsa15","Basic256","Basic256Sha256","Aes128_Sha256_RsaOaep","Aes256_Sha256_RsaPss"}));
+                fields.add(createFieldConfig("securityMode", "string", "安全模式", true, "None", new String[]{"Invalid","None","Sign","SignAndEncrypt"}));
                 fields.add(createFieldConfig("authType", "string", "认证方式", true, "ANONYMOUS", new String[]{"ANONYMOUS","USERNAME","CERT"}));
                 fields.add(createFieldConfig("username", "string", "用户名", false, "user", null));
                 fields.add(createFieldConfig("password", "string", "密码", false, "pass", null));

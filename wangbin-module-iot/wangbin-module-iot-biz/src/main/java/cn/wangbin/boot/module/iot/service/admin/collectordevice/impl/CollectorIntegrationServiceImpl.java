@@ -183,4 +183,13 @@ public class CollectorIntegrationServiceImpl implements CollectorIntegrationServ
         return JsonUtils.parseObject(response, Map.class);
     }
 
+    @Override
+    public Map<String, Object> getMonitorPerfDetail() {
+        String url = baseUrl + "/monitor/perf/detail";
+        String response = HttpUtils.get(url, HEADERS);
+        return JsonUtils.parseObject(response, Map.class);
+    }
+
+
+
 }

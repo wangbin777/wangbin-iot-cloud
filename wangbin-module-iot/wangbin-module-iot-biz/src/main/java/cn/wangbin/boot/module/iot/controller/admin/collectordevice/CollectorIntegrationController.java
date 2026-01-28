@@ -159,4 +159,10 @@ public class CollectorIntegrationController {
         return CommonResult.success(collectorIntegrationService.getMonitorErrors());
     }
 
+    @GetMapping("/monitor/perfDetail")
+    @Operation(summary = "获取性能监控详情", description = "Recent exceptions grouped by type, plus counters and timestamps")
+    public CommonResult<Map<String, Object>> getMonitorPerfDetail() {
+        return CommonResult.success(collectorIntegrationService.getMonitorPerfDetail());
+    }
+
 }

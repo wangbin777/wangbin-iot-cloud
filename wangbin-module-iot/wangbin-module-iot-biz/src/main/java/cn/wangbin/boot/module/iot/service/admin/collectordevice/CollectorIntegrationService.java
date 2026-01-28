@@ -146,4 +146,6 @@ public interface CollectorIntegrationService {
      */
     Map<String, Object> getMonitorErrors();
 
+
+    Map<String, Object> getMonitorPerfDetail();
 }

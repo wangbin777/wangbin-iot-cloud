@@ -13,7 +13,7 @@ import java.util.Map;
 @Service
 public class CollectorIntegrationServiceImpl implements CollectorIntegrationService {
 
-    @Value("${collector.api.base-url:http://localhost:8080}")
+    @Value("${collector.api.base-url:http://localhost:9090/collector}")
     private String baseUrl;
 
     private static final Map<String, String> HEADERS = new HashMap<>();
@@ -163,10 +163,10 @@ public class CollectorIntegrationServiceImpl implements CollectorIntegrationServ
     }
 
     @Override
-    public Map<String, Object> getMonitorPerformance() {
+    public List<Map> getMonitorPerformance() {
         String url = baseUrl + "/monitor/performance";
         String response = HttpUtils.get(url, HEADERS);
-        return JsonUtils.parseObject(response, Map.class);
+        return JsonUtils.parseArray(response, Map.class);
     }
 
     @Override

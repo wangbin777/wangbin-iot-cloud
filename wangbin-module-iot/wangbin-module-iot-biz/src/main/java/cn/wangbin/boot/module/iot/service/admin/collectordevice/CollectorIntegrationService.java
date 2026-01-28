@@ -129,9 +129,10 @@ public interface CollectorIntegrationService {
 
     /**
      * 获取监控性能指标
+     *
      * @return 监控性能指标
      */
-    Map<String, Object> getMonitorPerformance();
+    List<Map> getMonitorPerformance();
 
     /**
      * 获取监控系统资源

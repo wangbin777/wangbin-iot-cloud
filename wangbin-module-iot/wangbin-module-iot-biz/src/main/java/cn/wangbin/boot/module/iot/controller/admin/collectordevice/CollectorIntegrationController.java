@@ -143,7 +143,7 @@ public class CollectorIntegrationController {
 
     @GetMapping("/monitor/performance")
     @Operation(summary = "获取监控性能指标", description = "Per-collector throughput, latency, and queue depth metrics")
-    public CommonResult<Map<String, Object>> getMonitorPerformance() {
+    public CommonResult<List<Map>> getMonitorPerformance() {
         return CommonResult.success(collectorIntegrationService.getMonitorPerformance());
     }
 
